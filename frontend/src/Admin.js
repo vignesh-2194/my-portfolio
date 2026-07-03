@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-const API_BASE_URL = window.location.hostname === 'localhost' ? 'http://localhost:8000' : 'https://your-backend-url-placeholder.com';
+const API_BASE_URL = window.location.hostname === 'localhost' ? 'http://localhost:8080' : 'https://my-portfolio-backend-1fbr.onrender.com';
 
 function Admin() {
     const [message, setMessage] = useState('');
