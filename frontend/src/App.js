@@ -3,7 +3,7 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { User, Code, Layers, ChevronRight, FileText, Briefcase, Mail, Phone, MapPin, Send, Award } from 'lucide-react';
 import Admin from './Admin';
-const API_BASE_URL = window.location.hostname === 'localhost' ? 'http://localhost:8000' : 'http://your-backend-url-placeholder.com';
+const API_BASE_URL = window.location.hostname === 'localhost' ? 'http://localhost:8080' : 'https://my-portfolio-backend-1fbr.onrender.com';
 export default function App() {
   const [projects, setProjects] = useState([]);
   const [certifications, setCertifications] = useState([]); // Added state tracker!
@@ -47,7 +47,7 @@ export default function App() {
     bodyFormData.append('message', formData.message);
 
     try {
-      const res = await axios.post('http://localhost:8000/api/contact', bodyFormData);
+      const res = await axios.post(`${API_BASE_URL}/api/contact`, bodyFormData);
       if (res.data.status === "Success") {
         setFormStatus('Message saved to MongoDB successfully! ✅');
         setFormData({ name: '', email: '', subject: '', message: '' });
