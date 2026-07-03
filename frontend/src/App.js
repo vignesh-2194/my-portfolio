@@ -92,9 +92,35 @@ export default function App() {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
   };
+
+  // SECURED ADMIN ROUTE CHECKER
   if (window.location.href.includes('/admin')) {
-    return <Admin />;
+    // Choose your secret password here (Change 'MySecretPassword123' to whatever you want!)
+    const SECRET_PASSWORD = "MySecretPassword123";
+
+    // Ask the user for the password using a browser popup
+    const userEnteredPassword = prompt("Please enter the Admin Password to access this portal:");
+
+    if (userEnteredPassword === SECRET_PASSWORD) {
+      return (
+        <Admin
+          projects={projects}
+          setProjects={setProjects}
+          certifications={certifications}
+          setCertifications={setCertifications}
+          profileData={profileData}
+          setProfileData={setProfileData}
+          API_BASE_URL={API_BASE_URL}
+        />
+      );
+    } else {
+      // If the password is wrong, redirect them back to the homepage
+      alert("Access Denied! Incorrect Password.");
+      window.location.href = "/";
+      return null;
+    }
   }
+
   if (loading) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', backgroundColor: '#020617', color: '#fff', fontFamily: 'sans-serif' }}>
